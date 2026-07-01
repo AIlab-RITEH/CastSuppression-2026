@@ -1,0 +1,85 @@
+/* Center reference image */
+.sd-question--image .sd-question__content {
+  display: flex;
+  justify-content: center;
+}
+
+.sd-question--image img {
+  display: block;
+  margin: 0 auto;
+  width: min(720px, 92vw);
+  max-height: 45vh;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Download bar below the survey (normal document flow) */
+#downloadBar {
+  display: none; /* shown via JS */
+  position: fixed;
+  inset: 0; /* top/right/bottom/left: 0 */
+  z-index: 9999;
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* When JS sets display:block, we want it to become a flex container */
+#downloadBar[style*="display: block"] {
+  display: flex !important;
+}
+
+#downloadBtn {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 18px 34px;
+  border-radius: 14px;
+  border: 1px solid #1a73e8;
+  background: #1a73e8;
+  color: #fff;
+  cursor: pointer;
+}
+
+#downloadBtn:hover {
+  filter: brightness(0.95);
+}
+
+#downloadBtn:active {
+  transform: translateY(1px);
+}
+
+/* --- Unify styling of all survey images (reference + choices) --- */
+
+/* One standard size for every question image */
+:root {
+  --survey-img-width: min(720px, 92vw);
+  --survey-img-height: 440px; /* <-- choose your shared height */
+}
+
+/* Reference image question: force same box height as choices */
+.sd-question--image .sd-question__content img {
+  display: block;
+  width: var(--survey-img-width);
+  height: var(--survey-img-height);
+  max-height: none;        /* override previous max-height:45vh */
+  object-fit: contain;     /* keep aspect ratio, no cropping */
+}
+
+/* Imagepicker choice images: same height */
+.sd-imagepicker__item img,
+.sd-imagepicker__image {
+  width: 100%;
+  height: var(--survey-img-height);
+  object-fit: contain;
+}
+
+/* Make the clickable tile consistent across choices */
+.sd-imagepicker__item {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Optional: consistent spacing */
+.sd-imagepicker__item .sd-item__decorator {
+  margin-top: 8px;
+}

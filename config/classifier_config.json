@@ -1,0 +1,12 @@
+{
+    "model_name": "resnet18",
+    "num_classes": 17,
+    "learning_rate": 0.00001,
+    "backbone_out_features": 256,
+    "loss_type": "crossentropy",
+    "beta1": 0.5,
+    "optimizer": "adamw",
+    "use_lr_scheduler": false,
+    "lr_scheduler_start_epoch": 100,
+    "lr_scheduler_last_epoch": 200
+}

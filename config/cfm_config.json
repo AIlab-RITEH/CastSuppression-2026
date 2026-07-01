@@ -1,0 +1,25 @@
+{
+    "sigma_min": 1e-5,
+    "optimizer": "adam",
+    "optimizer_beta": 0.0,
+    "in_channels": 6,
+    "out_channels": 3,
+    "model_features": 64,
+    "n_resnet_blocks": 2,
+    "attention_resolutions": [16, 8],
+    "dropout": 0.1,
+    "channel_mult": [1, 2, 4, 8, 16],
+    "do_conv_resample": true,
+    "dims": 2,
+    "num_heads": 8,
+    "num_head_channels": -1,
+    "num_heads_upsample": -1,
+    "use_scale_shift_norm": false,
+    "use_resblock_updown": false,
+    "use_new_attention_order": false,
+    "learning_rate": 1e-5,
+    
+    "use_lr_scheduler": false,
+    "lr_scheduler_start_epoch": 100,
+    "lr_scheduler_last_epoch": 200
+  }
